@@ -19,12 +19,13 @@ class Vector():
 		self.norm = float(np.sqrt(self*self))
 		
 		# ~ This line stores vector tuple as a dictionary.
+		'''
 		self.dict = {}
 		index = 1
 		for entry in self.list:
 			self.dict[index] = entry
 			index += 1
-	
+		'''
 	
 		# ~ This gives normalized vector, as dict and list.
 		'''
