@@ -44,6 +44,8 @@ def col_pivot(x,j):
             index += 1
 
 
+
+
 def col_nonzeroes(x,j):
 
     """
