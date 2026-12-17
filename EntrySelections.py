@@ -38,10 +38,12 @@ def col_pivot(x,j):
     index = 0
 
     while index < column_length:
-        if column_list[index] != 0:
-            return index
-        else:
+        if column_list[index] == 0:
             index += 1
+        else:
+            break
+
+    return index
 
 
 

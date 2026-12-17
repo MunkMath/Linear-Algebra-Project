@@ -1,8 +1,7 @@
 from MatrixClass import Matrix
 from VectorClass import Vector
+from EntrySelections import *
 import itertools
-import EntrySelections
-
 
 def rows_sub(x,k,i,j):
 
