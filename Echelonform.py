@@ -13,11 +13,8 @@ def col_reduction(x,j):
     """
 
     pivot = col_pivot(x,j)
-    nonzero_entries = col_nonzeroes(x,j)
-
     m = row_exchanges(x,1,pivot)
     rows = m.rows
-    nonzero_entries = col_nonzeroes(m,j)
 
     index = 1
     pivotted_matrix = m
