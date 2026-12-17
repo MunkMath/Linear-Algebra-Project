@@ -76,8 +76,9 @@ def row_exchanges(x,i,j):
 
     return Matrix(*newrows)
 
-
+"""
 A = Matrix([0,1,2],[1,2,3],[1,2,3])
 B = rows_sub(A,1,2,3)
 A.display()
 B.display()
+"""
