@@ -74,3 +74,10 @@ def row_exchanges(x,i,j):
         index += 1
 
     return Matrix(*newrows)
+
+"""
+A = Matrix([0,1,2],[1,2,3],[2,4,6])
+B = row_exchanges(A,1,2)
+A.display()
+B.display()
+"""
