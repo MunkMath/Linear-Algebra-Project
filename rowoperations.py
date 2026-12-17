@@ -3,6 +3,7 @@ from VectorClass import Vector
 from EntrySelections import *
 import itertools
 
+
 def rows_sub(x,k,i,j):
 
     """
@@ -27,7 +28,7 @@ def rows_sub(x,k,i,j):
     while index < x.rowcount:
         row = row_vectors[index]
 
-        if row == i_row:
+        if index == (i-1):
             newrows.append(i_newlist)
             index += 1
         else: 
@@ -75,9 +76,8 @@ def row_exchanges(x,i,j):
 
     return Matrix(*newrows)
 
-"""
-A = Matrix([0,1,2],[1,2,3],[2,4,6])
-B = row_exchanges(A,1,2)
+
+A = Matrix([0,1,2],[1,2,3],[1,2,3])
+B = rows_sub(A,1,2,3)
 A.display()
 B.display()
-"""
