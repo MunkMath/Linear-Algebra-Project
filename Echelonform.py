@@ -25,7 +25,7 @@ def col_reduction(x,j):
         index += 1
 
     return pivotted_matrix
-#ONLY MISSING THING!! FIX IT
+
 
 
 
