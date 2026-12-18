@@ -77,8 +77,8 @@ def row_exchanges(x,i,j):
     return Matrix(*newrows)
 
 """
-A = Matrix([0,1,2],[1,2,3],[1,2,3])
-B = rows_sub(A,1,2,3)
+A = Matrix([0,2,3],[0,2,2])
 A.display()
-B.display()
+pivot = col_pivot(A,2)
+print(pivot)
 """
