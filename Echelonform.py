@@ -64,8 +64,9 @@ def col_submatrix(x,j):
 
 
 
-def Ref(x):
+def EF(x):
 
+    colindex = 1
     rows_listed = []
     matrix = x
 
@@ -79,6 +80,7 @@ def Ref(x):
 
         #Remove row
         matrix = row_submatrix(matrix,1)
+        colindex +=1
         
     final_index = (matrix.columncount - 1)
     pivot = col_pivot(matrix,final_index) + 1
@@ -95,6 +97,6 @@ def Ref(x):
 
 
 
-A = Matrix([0,2,3],[0,2,2])
-B = Ref(A)
+A = Matrix([0,2,3],[1,1,1],[1,3,3])
+B = EF(A)
 B.display()
