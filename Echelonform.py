@@ -64,11 +64,8 @@ def col_submatrix(x,j):
 
 
 
-"""
 def Ref(x):
 
-    rowindex = 1
-    colindex = 1
     rows_listed = []
     matrix = x
 
@@ -80,26 +77,24 @@ def Ref(x):
         row_reduced = (matrix.rows)[0]
         rows_listed.append(row_reduced)
 
-        #Remove column and row
+        #Remove row
         matrix = row_submatrix(matrix,1)
-
         
     final_index = (matrix.columncount - 1)
-    divisor = matrix.entry(index,1)/pivot_value
-    pivotted_matrix = rows_sub(pivotted_matrix,divisor,index,1)
+    pivot = col_pivot(matrix,final_index) + 1
+    pivot_value = matrix.entry(pivot,final_index)
+
+    divisor = matrix.entry(1,final_index)/pivot_value
+    pivotted_matrix = rows_sub(matrix,divisor,final_index,1)
     
-    rows_listed.append(matrix.rows[0])
-    rows_listed.append(matrix.rows[1])
+    rows_listed.append(pivotted_matrix.rows[0])
+    rows_listed.append(pivotted_matrix.rows[1])
 
     return Matrix(*rows_listed)
-"""
+
 
 
 
 A = Matrix([0,2,3],[0,2,2])
-p = col_pivot(A,2)
-pivot = p + 1
-print(pivot)
-A.display()
-B = col_reduction(A,2)
+B = Ref(A)
 B.display()
