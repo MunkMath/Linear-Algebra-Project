@@ -69,11 +69,3 @@ def col_nonzeroes(x,j):
             index += 1
 
     return zeroes_indices
-
-
-A = Matrix([0,2,3],[0,2,2])
-c = A.col(2)
-p = col_pivot(A,2)
-print(p)
-c.display()
-print(c.list)
