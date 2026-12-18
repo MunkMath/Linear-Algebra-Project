@@ -95,13 +95,7 @@ def Ref(x):
 
 
 
-A = Matrix([0,2,3],[1,1,1],[1,3,3])
+A = Matrix([0,2,3],[0,2,2])
+pivot = col_pivot(A,2)
+print(p)
 A.display()
-B =  col_reduction(A,1)
-B.display()
-C = row_submatrix(B,1)
-C.display()
-D = col_reduction(C,2)
-D.display()
-E = rows_sub(B,1,2,1)
-E.display()
