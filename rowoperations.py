@@ -78,7 +78,6 @@ def row_exchanges(x,i,j):
 
 """
 A = Matrix([0,2,3],[0,2,2])
-A.display()
-pivot = col_pivot(A,2)
-print(pivot)
+B = rows_sub(A,1,2,1)
+B.display()
 """
