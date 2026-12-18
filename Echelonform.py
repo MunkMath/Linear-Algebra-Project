@@ -13,13 +13,17 @@ def col_reduction(x,j):
     """
 
     pivot = (col_pivot(x,j) + 1)
-    m = row_exchanges(x,1,pivot)
-    pivotted_matrix = row_exchanges(x,1,pivot)
-    pivot_value = m.entry(1,j)
+
+    if pivot == 1:
+        pivotted_matrix = x
+    else:
+        pivotted_matrix = row_exchanges(x,1,pivot)
+
+    pivot_value = pivotted_matrix.entry(1,j)
 
     index = 2
-    while index <= m.rowcount:
-        divisor = m.entry(index,j)/pivot_value
+    while index <= pivotted_matrix.rowcount:
+        divisor = pivotted_matrix.entry(index,j)/pivot_value
         pivotted_matrix = rows_sub(pivotted_matrix,divisor,index,1)
         index += 1
 
@@ -96,6 +100,9 @@ def Ref(x):
 
 
 A = Matrix([0,2,3],[0,2,2])
-pivot = col_pivot(A,2)
-print(p)
+p = col_pivot(A,2)
+pivot = p + 1
+print(pivot)
 A.display()
+B = row_exchanges(A,1,pivot)
+B.display()
