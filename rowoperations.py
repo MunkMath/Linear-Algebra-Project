@@ -47,37 +47,41 @@ def row_exchanges(x,i,j):
     Exchanges i'th row with j'th row: In that order!
     """
 
-    row_vectors = x.rows
-    i_row = row_vectors[i-1]
-    j_row = row_vectors[j-1]
+    if i == j:
+        return x
 
-    newrows = []
-    index = 0
-    while index < i-1:
-        row = row_vectors[index]
-        newrows.append(row)
+    else:
+
+        row_vectors = x.rows
+        i_row = row_vectors[i-1]
+        j_row = row_vectors[j-1]
+
+        newrows = []
+        index = 0
+        while index < i-1:
+            row = row_vectors[index]
+            newrows.append(row)
+            index += 1
+
+        newrows.append(j_row)
         index += 1
 
-    newrows.append(j_row)
-    index += 1
+        while index < j-1:
+            row = row_vectors[index]
+            newrows.append(row)
+            index += 1
 
-    while index < j-1:
-        row = row_vectors[index]
-        newrows.append(row)
+        newrows.append(i_row)
         index += 1
 
-    newrows.append(i_row)
-    index += 1
+        while index < x.rowcount:
+            row = row_vectors[index]
+            newrows.append(row)
+            index += 1
 
-    while index < x.rowcount:
-        row = row_vectors[index]
-        newrows.append(row)
-        index += 1
+        return Matrix(*newrows)
 
-    return Matrix(*newrows)
 
-"""
 A = Matrix([0,2,3],[0,2,2])
 B = row_exchanges(A,1,1)
 B.display()
-"""

@@ -14,10 +14,7 @@ def col_reduction(x,j):
 
     pivot = (col_pivot(x,j) + 1)
 
-    if pivot == 1:
-        pivotted_matrix = x
-    else:
-        pivotted_matrix = row_exchanges(x,1,pivot)
+    pivotted_matrix = row_exchanges(x,1,pivot)
 
     pivot_value = pivotted_matrix.entry(1,j)
 
@@ -104,5 +101,5 @@ p = col_pivot(A,2)
 pivot = p + 1
 print(pivot)
 A.display()
-B = row_exchanges(A,1,pivot)
+B = col_reduction(A,2)
 B.display()
