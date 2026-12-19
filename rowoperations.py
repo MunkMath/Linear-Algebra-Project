@@ -41,6 +41,7 @@ def rows_sub(x,k,i,j):
 
 
 
+
 def row_exchanges(x,i,j):
 
     """
@@ -80,3 +81,70 @@ def row_exchanges(x,i,j):
             index += 1
 
         return Matrix(*newrows)
+
+    
+
+
+
+
+
+
+
+
+
+
+ def col_reduction(x,j):
+
+    """
+    Locates pivot, subtracts corresponding rows and moves pivot on top.
+    x is matrix, j is the column number
+    """
+
+    pivot = (col_pivot(x,j) + 1)
+
+    pivotted_matrix = row_exchanges(x,1,pivot)
+
+    pivot_value = pivotted_matrix.entry(1,j)
+
+    index = 2
+    while index <= pivotted_matrix.rowcount:
+        divisor = pivotted_matrix.entry(index,j)/pivot_value
+        pivotted_matrix = rows_sub(pivotted_matrix,divisor,index,1)
+        index += 1
+
+    return pivotted_matrix
+
+
+
+
+def row_submatrix(x,i):
+
+    """
+    Deletes i'th row
+    """
+
+    be_gone = x.rows[i - 1]
+    newrows = []
+    for row in x.rows:
+        if row != be_gone:
+            newrows.append(row)
+
+    return Matrix(*newrows)
+
+
+
+
+def col_submatrix(x,j):
+
+    """
+    Deletes j'th column
+    """
+
+    be_gone = x.columns[j-1]
+    newcols = []
+    for col in x.columns:
+        if col != be_gone:
+            newcols.append(col)
+
+    transposed = Matrix(*newcols)
+    return transposed.transpose()
