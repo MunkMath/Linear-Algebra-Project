@@ -102,13 +102,13 @@ def col_submatrix(x,j):
 
 
 
-
+"""
 def col_reduction(x,j):
 
-    """
+    
     Locates pivot, subtracts corresponding rows and moves pivot on top.
     x is matrix, j is the column number
-    """
+    
 
     pivot = (col_pivot(x,j) + 1)
 
@@ -119,11 +119,11 @@ def col_reduction(x,j):
     index = 2
     while index <= pivotted_matrix.rowcount:
         divisor = pivotted_matrix.entry(index,j)/pivot_value
-        pivotted_matrix = rows_sub(pivotted_matrix,divisor,index,1)
+        pivotted_matrix = rows_subtract(pivotted_matrix,divisor,index,1)
         index += 1
 
     return pivotted_matrix
-
+"""
 
 
 
