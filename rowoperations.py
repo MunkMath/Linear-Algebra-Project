@@ -93,7 +93,7 @@ def row_exchanges(x,i,j):
 
 
 
- def col_reduction(x,j):
+def col_reduction(x,j):
 
     """
     Locates pivot, subtracts corresponding rows and moves pivot on top.
@@ -117,19 +117,18 @@ def row_exchanges(x,i,j):
 
 
 
+
 def row_submatrix(x,i):
 
     """
     Deletes i'th row
     """
 
-    be_gone = x.rows[i - 1]
-    newrows = []
-    for row in x.rows:
-        if row != be_gone:
-            newrows.append(row)
+    newrows = x.rows
+    del newrows[i-1]
 
     return Matrix(*newrows)
+
 
 
 
@@ -140,11 +139,19 @@ def col_submatrix(x,j):
     Deletes j'th column
     """
 
-    be_gone = x.columns[j-1]
-    newcols = []
-    for col in x.columns:
-        if col != be_gone:
-            newcols.append(col)
+    newcols = x.columns
+    del newcols[j-1]
 
     transposed = Matrix(*newcols)
     return transposed.transpose()
+
+
+
+
+A = Matrix([1,1,1],[2,2,2],[3,4,5])
+A.display()
+
+B = col_submatrix(A,2)
+C = row_submatrix(A,3)
+B.display()
+C.display()
