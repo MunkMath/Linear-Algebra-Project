@@ -32,18 +32,28 @@ def col_pivot(x,j):
     Enter matrix 'x' and 'j' for column number
     """
 
-    column_vector = x.col(j)
-    column_list = column_vector.list
-    column_length = x.rowcount
+    nonzeroes = col_nonzeroes(x,j)
+
+    if nonzeroes == []:
+        return 0
+    else:
+        return (nonzeroes[0]+1)
+
+
+
+
+
+def pivots(x):
+    pivotlist = []
     index = 0
 
-    while index < column_length:
-        if column_list[index] == 0:
-            index += 1
-        else:
-            break
+    while index in range(x.columncount):
+        pivot = col_pivot(x,index+1)
+        pivotlist.append(pivot)
+        index += 1
 
-    return index
+    return pivotlist
+
 
 
 
@@ -58,7 +68,7 @@ def col_nonzeroes(x,j):
     column_length = x.rowcount
     column_list = column_vector.list
 
-    index = col_pivot(x,j)
+    index = 0
     zeroes_indices = []
 
     while index  < column_length:
@@ -69,3 +79,18 @@ def col_nonzeroes(x,j):
             index += 1
 
     return zeroes_indices
+
+
+
+
+A = Matrix([0,1,2,0],[0,2,1,0],[0,0,0,1])
+A.display()
+print(col_nonzeroes(A,1))
+print(col_nonzeroes(A,2))
+print(col_nonzeroes(A,3))
+print(col_nonzeroes(A,4))
+print(col_pivot(A,1))
+print(col_pivot(A,2))
+print(col_pivot(A,3))
+print(col_pivot(A,4))
+print(pivots(A))
