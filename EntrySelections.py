@@ -82,7 +82,7 @@ def col_nonzeroes(x,j):
 
 
 
-
+"""
 A = Matrix([0,1,2,0],[0,2,1,0],[0,0,0,1])
 A.display()
 print(col_nonzeroes(A,1))
@@ -94,3 +94,4 @@ print(col_pivot(A,2))
 print(col_pivot(A,3))
 print(col_pivot(A,4))
 print(pivots(A))
+"""
