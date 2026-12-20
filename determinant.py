@@ -44,8 +44,11 @@ def det(x):
 
     "Computes determinant, preferably for 3x3 or above matrices, of a matrix"
 
-    y = EF(x)
-    return diag_prod(y)
+    if x.dimension == (2,2):
+        return det_22(x)
+    else:
+        y = EF(x)
+        return diag_prod(y)
         
 
 
