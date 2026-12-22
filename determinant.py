@@ -39,12 +39,6 @@ def diag_prod(x):
 
 
 
-
-            
-
-
-
-
 def det(x):
 
     "Computes determinant, preferably for 3x3 or above matrices, of a matrix"

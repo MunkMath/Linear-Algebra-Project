@@ -30,13 +30,7 @@ def col_reduction(x,j):
 
 
 
-
-
-
-
-
 #So far, this will only work if number columns >= number of rows :(
-#Working this way, you'd have to make an identical one for columns instead... 
 def EF(x):
 
     #Setup

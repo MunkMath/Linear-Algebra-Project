@@ -34,9 +34,6 @@ def rows_subtract(x,k,j,i):
 
 
 
-
-
-
 def row_exchanges(x,i,j):
 
     """
@@ -60,12 +57,6 @@ def row_exchanges(x,i,j):
         return Matrix(*row_vectors)
 
     
-
-
-
-
-
-
 
 
 

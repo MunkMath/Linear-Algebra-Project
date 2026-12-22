@@ -201,8 +201,6 @@ class Matrix():
 
 
 
-
-
 	# ~ Matrix acting on a vector
 	def __mul__(self,vector):
 				
